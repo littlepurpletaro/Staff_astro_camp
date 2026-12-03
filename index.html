@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASTRO CSI — คู่มือแอนิเมชัน 32-Bit สำหรับครูประจำฐาน (30 นาที)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Top Arcade Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-badge">★ ASTRO CSI</div>
+        <div>
+          <h1>คู่มือแอนิเมชัน 32-Bit สำหรับครูประจำฐาน</h1>
+          <span>ค่ายดาราศาสตร์ 5 ฐาน (ฐานละ 30 นาที) • กดเลือกด่านเพื่อดูขั้นตอนและจุดพลาดบ่อย</span>
+        </div>
+      </div>
+
+      <!-- DO / DON'T Switch -->
+      <div class="mode-switch" role="group" aria-label="สลับโหมดทำถูกและโหมดพลาดบ่อย">
+        <button id="btnDo" class="mode-btn active-do">✓ โหมดทำถูก (DO)</button>
+        <button id="btnDont" class="mode-btn">✗ โหมดพลาดบ่อย (DON'T)</button>
+      </div>
+    </header>
+
+    <!-- 5-Station Game Level Selector -->
+    <nav id="stationBar" class="station-bar" aria-label="เลือกฐานกิจกรรม"></nav>
+
+    <!-- Active Station Title Banner -->
+    <section id="stationBanner" class="station-banner">
+      <div class="banner-left">
+        <span id="bannerCode" class="banner-code">CSI-03</span>
+        <div>
+          <h2 id="bannerTitle">ฐานที่ 3 : การเกิดฤดูกาล</h2>
+          <p id="bannerSub">ห้องมืด 15 น. (มือถือ+แกนทิชชู) → เปิดไฟ 15 น. (ใบงานทีม + Peer Check)</p>
+        </div>
+      </div>
+      <div class="banner-pill">⏱ 30 นาที / รอบ</div>
+    </section>
+
+    <!-- 3 Scene Tabs -->
+    <div id="sceneTabs" class="scene-tabs"></div>
+
+    <!-- Main 32-Bit Canvas Stage -->
+    <div id="stageWrap" class="stage-wrap">
+      <canvas id="stage" width="960" height="540"></canvas>
+    </div>
+
+    <!-- Game Playback Controls -->
+    <div class="controls">
+      <button id="btnPrev" class="ctrl-btn">◀ ฉากก่อนหน้า</button>
+      <button id="btnPlay" class="ctrl-btn ctrl-primary">⏸ หยุดชั่วคราว</button>
+      <button id="btnNext" class="ctrl-btn">ฉากถัดไป ▶</button>
+
+      <div class="progress-wrap">
+        <span class="progress-label">ไทม์ไลน์</span>
+        <input id="scrubber" type="range" min="0" max="1000" value="0" />
+      </div>
+
+      <div class="speed-group" aria-label="ความเร็วการเล่น">
+        <button class="speed-btn" data-speed="0.6">0.6x</button>
+        <button class="speed-btn active" data-speed="1">1x</button>
+        <button class="speed-btn" data-speed="1.5">1.5x</button>
+      </div>
+    </div>
+
+    <!-- Clean Readable Teacher Briefing Box -->
+    <section id="guideCard" class="guide-card">
+      <div class="guide-header">
+        <h3 id="guideTitle" class="guide-title"></h3>
+        <span id="guideTag" class="guide-tag"></span>
+      </div>
+      <p id="guideBody" class="guide-body"></p>
+      <div id="guideTip" class="guide-tip"></div>
+    </section>
+
+    <footer class="footer-note">
+      คีย์ลัดบนคอมพิวเตอร์: <strong>Space</strong> เล่น/หยุด • <strong>← / →</strong> เปลี่ยนฉาก • <strong>M</strong> สลับโหมด DO / DON'T
+    </footer>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
